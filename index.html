@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ES6+ Learning Website</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="hero">
+    <nav class="navbar">
+      <h1>🚀 ES6+ Mastery</h1>
+      <button id="themeToggle">🌙 Dark Mode</button>
+    </nav>
+
+    <section class="hero-content">
+      <h2>Learn JavaScript ES6+ Features</h2>
+      <p>
+        A simple, detailed, exam-focused and interactive guide for learning
+        modern JavaScript features.
+      </p>
+
+      <a href="#features" class="start-btn">Start Learning</a>
+    </section>
+  </header>
+
+  <main>
+
+    <section class="intro section-box">
+      <h2>What is ES6?</h2>
+      <p>
+        ES6 stands for ECMAScript 2015. It is a modern version of JavaScript
+        that introduced many powerful features. These features help developers
+        write shorter, cleaner, faster and more readable code.
+      </p>
+
+      <div class="highlight">
+        <strong>In simple words:</strong>
+        ES6 made JavaScript more professional and easier for large web projects.
+      </div>
+    </section>
+
+    <section id="features" class="features-section">
+      <h2 class="section-title">Important ES6+ Features</h2>
+
+      <div class="feature-grid">
+
+        <article class="feature-card">
+          <h3>1. let and const</h3>
+          <p>
+            Before ES6, JavaScript mostly used <code>var</code>. But
+            <code>var</code> has function scope, which can sometimes create
+            confusion. ES6 introduced <code>let</code> and <code>const</code>.
+          </p>
+
+          <ul>
+            <li><code>let</code> is used when value can change.</li>
+            <li><code>const</code> is used when value should not be reassigned.</li>
+            <li>Both have block scope.</li>
+          </ul>
+
+          <button class="show-code-btn">Show Example</button>
+
+          <pre class="code-box"><code>let age = 20;
+age = 21;
+
+const country = "India";
+// country = "USA"; ❌ Error</code></pre>
+        </article>
+
+        <article class="feature-card">
+          <h3>2. Arrow Functions</h3>
+          <p>
+            Arrow functions provide a shorter and cleaner way to write functions.
+            They are mostly used in callbacks, array methods and modern JavaScript.
+          </p>
+
+          <div class="exam-point">
+            Exam Point: Arrow functions do not have their own <code>this</code>.
+          </div>
+
+          <button class="show-code-btn">Show Example</button>
+
+          <pre class="code-box"><code>// Normal function
+function add(a, b) {
+  return a + b;
+}
+
+// Arrow function
+const add = (a, b) => a + b;</code></pre>
+        </article>
+
+        <article class="feature-card">
+          <h3>3. Template Literals</h3>
+          <p>
+            Template literals are used to create strings easily. They use
+            backticks instead of quotes and allow variables inside strings.
+          </p>
+
+          <button class="show-code-btn">Show Example</button>
+
+          <pre class="code-box"><code>let name = "Rahul";
+let course = "Advanced Web Development";
+
+console.log(`Hello ${name}, welcome to ${course}`);</code></pre>
+        </article>
+
+        <article class="feature-card">
+          <h3>4. Destructuring</h3>
+          <p>
+            Destructuring allows us to extract values from arrays or objects
+            and store them in variables easily.
+          </p>
+
+          <button class="show-code-btn">Show Example</button>
+
+          <pre class="code-box"><code>const student = {
+  name: "Amit",
+  age: 21,
+  course: "BCA"
+};
+
+const { name, age } = student;
+
+console.log(name);
+console.log(age);</code></pre>
+        </article>
+
+        <article class="feature-card">
+          <h3>5. Spread Operator</h3>
+          <p>
+            The spread operator is written as <code>...</code>. It is used to
+            expand arrays or objects.
+          </p>
+
+          <button class="show-code-btn">Show Example</button>
+
+          <pre class="code-box"><code>const oldMarks = [70, 80, 90];
+const newMarks = [...oldMarks, 95];
+
+console.log(newMarks);</code></pre>
+        </article>
+
+        <article class="feature-card">
+          <h3>6. Rest Parameter</h3>
+          <p>
+            Rest parameter also uses <code>...</code>, but it collects multiple
+            values into one array.
+          </p>
+
+          <button class="show-code-btn">Show Example</button>
+
+          <pre class="code-box"><code>function totalMarks(...marks) {
+  return marks.reduce((total, mark) => total + mark, 0);
+}
+
+console.log(totalMarks(70, 80, 90));</code></pre>
+        </article>
+
+        <article class="feature-card">
+          <h3>7. Default Parameters</h3>
+          <p>
+            Default parameters allow us to give default values to function
+            parameters if no value is passed.
+          </p>
+
+          <button class="show-code-btn">Show Example</button>
+
+          <pre class="code-box"><code>function greet(name = "Student") {
+  console.log(`Hello ${name}`);
+}
+
+greet();
+greet("Rahul");</code></pre>
+        </article>
+
+        <article class="feature-card">
+          <h3>8. Promises</h3>
+          <p>
+            Promises are used to handle asynchronous tasks like API calls,
+            file loading, timers and server requests.
+          </p>
+
+          <ul>
+            <li><code>pending</code> means task is still running.</li>
+            <li><code>fulfilled</code> means task completed successfully.</li>
+            <li><code>rejected</code> means task failed.</li>
+          </ul>
+
+          <button class="show-code-btn">Show Example</button>
+
+          <pre class="code-box"><code>const data = new Promise((resolve, reject) => {
+  let success = true;
+
+  if (success) {
+    resolve("Data loaded successfully");
+  } else {
+    reject("Something went wrong");
+  }
+});
+
+data.then(result => console.log(result))
+    .catch(error => console.log(error));</code></pre>
+        </article>
+
+        <article class="feature-card">
+          <h3>9. Async and Await</h3>
+          <p>
+            Async and await make asynchronous code easier to read. It looks like
+            normal step-by-step code.
+          </p>
+
+          <div class="exam-point">
+            <code>async</code> makes a function return a Promise.
+            <code>await</code> waits for the Promise result.
+          </div>
+
+          <button class="show-code-btn">Show Example</button>
+
+          <pre class="code-box"><code>async function getData() {
+  try {
+    let response = await fetch("data.json");
+    let data = await response.json();
+    console.log(data);
+  } catch (error) {
+    console.log("Error:", error);
+  }
+}</code></pre>
+        </article>
+
+        <article class="feature-card">
+          <h3>10. Modules</h3>
+          <p>
+            Modules allow us to divide JavaScript code into different files.
+            This makes large projects easier to manage.
+          </p>
+
+          <button class="show-code-btn">Show Example</button>
+
+          <pre class="code-box"><code>// student.js
+export const studentName = "Rahul";
+
+// app.js
+import { studentName } from "./student.js";</code></pre>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="quiz-section section-box">
+      <h2>Mini Quiz</h2>
+      <p>Click the correct answer:</p>
+
+      <div class="quiz-box">
+        <h3>Which ES6 keyword is used for constant values?</h3>
+
+        <button class="quiz-option" data-answer="wrong">var</button>
+        <button class="quiz-option" data-answer="correct">const</button>
+        <button class="quiz-option" data-answer="wrong">static</button>
+
+        <p id="quizResult"></p>
+      </div>
+    </section>
+
+    <section class="summary section-box">
+      <h2>Exam Summary</h2>
+      <p>
+        ES6 introduced modern JavaScript features such as let, const, arrow
+        functions, template literals, destructuring, spread/rest operators,
+        promises, async/await and modules. These features improve readability,
+        reduce code length and make JavaScript suitable for advanced web
+        development.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Made for Advanced Front-End Development Exam Preparation ✨</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
